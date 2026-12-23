@@ -22,8 +22,9 @@ Ensure your host system meets the following prerequisites:
 Running FleetFlow with Docker Compose automatically starts PostgreSQL, runs Flyway migrations, compiles the Spring Boot backend, and serves the React frontend through Nginx.
 
 ```bash
-# 1. Clone or open repository root
-cd "c:\Users\USER\OneDrive\Desktop\intership project"
+# 1. Clone repository & navigate to root
+git clone https://github.com/akshad-n/DispatchOS.git
+cd DispatchOS
 
 # 2. Start all services
 docker compose up -d --build

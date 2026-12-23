@@ -34,6 +34,7 @@ import {
 import { useAuth } from '../hooks/useAuth';
 import { analyticsService } from '../services/analyticsService';
 import { shipmentService } from '../services/shipmentService';
+import { trackingService } from '../services/trackingService';
 import { SkeletonCard } from '../components/Skeleton';
 import { useToast } from '../hooks/useToast';
 
@@ -71,9 +72,29 @@ export function DashboardPage() {
   const loadDashboardData = useCallback(async () => {
     setLoading(true);
     try {
+      const shipmentsRequest = isDriver
+        ? trackingService
+            .getDriverDeliveries()
+            .then((res) => ({
+              data: {
+                content: (res.data || []).slice(0, 5).map((d) => ({
+                  id: d.shipmentId,
+                  trackingNumber: d.trackingNumber,
+                  customerName: d.customerName,
+                  pickupAddress: d.pickupAddress,
+                  destinationAddress: d.destinationAddress,
+                  shipmentType: d.shipmentType,
+                  weight: d.weight,
+                  status: d.status,
+                })),
+              },
+            }))
+            .catch(() => ({ data: { content: [] } }))
+        : shipmentService.getShipments({ size: 5 });
+
       const [statsRes, shipRes] = await Promise.all([
         analyticsService.getDashboardStats(),
-        shipmentService.getShipments({ size: 5 }),
+        shipmentsRequest,
       ]);
       setStats(statsRes.data);
       setRecentShipments(shipRes.data.content || []);
@@ -82,7 +103,7 @@ export function DashboardPage() {
     } finally {
       setLoading(false);
     }
-  }, [toast]);
+  }, [isDriver, toast]);
 
   useEffect(() => {
     loadDashboardData();
@@ -277,7 +298,7 @@ export function DashboardPage() {
               {stats.deliveredShipments}
             </div>
             <div style={{ fontSize: '0.8rem', color: '#059669', fontWeight: 600 }}>
-              &uarr; 100% verified drop-off confirmations
+              Completed deliveries
             </div>
           </div>
 

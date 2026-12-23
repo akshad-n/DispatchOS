@@ -1,4 +1,4 @@
-# FleetFlow — Smart Logistics & Fleet Management System
+# DispatchOS — Smart Logistics & Fleet Management System
 
 [![Spring Boot 3.5.7](https://img.shields.io/badge/Spring%20Boot-3.5.7-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Java 17+](https://img.shields.io/badge/Java-17%2B-orange.svg)](https://www.oracle.com/java/)
@@ -7,7 +7,7 @@
 [![Flyway](https://img.shields.io/badge/Flyway-V7-red.svg)](https://flywaydb.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://www.docker.com/)
 
-**FleetFlow** is an enterprise-grade smart logistics and fleet management platform engineered with Spring Boot 3, PostgreSQL, Flyway, and React 19. It delivers end-to-end operational visibility, real-time shipment tracking, vehicle lifecycle management, driver dispatch, maintenance scheduling, and financial analytics.
+**DispatchOS** *(originally built as FleetFlow — backend package `com.fleetflow` and database defaults retain that identifier)* is a full-stack smart logistics and fleet management platform engineered with Spring Boot 3, PostgreSQL, Flyway, and React 19. It delivers end-to-end operational visibility, real-time shipment tracking, vehicle lifecycle management, driver dispatch, maintenance scheduling, and financial analytics.
 
 ---
 
@@ -18,10 +18,10 @@
 - **Commercial Fleet Management**: Capacity-checked vehicles, fuel tracking, odometer logging, and maintenance alerts.
 - **Driver Dispatch & Verification**: Licence expiry enforcement, active duty status, and conflict-free assignment locks.
 - **7-Stage Shipment Workflow**: `BOOKED` &rarr; `APPROVED` &rarr; `ASSIGNED` &rarr; `PICKED_UP` &rarr; `IN_TRANSIT` &rarr; `OUT_FOR_DELIVERY` &rarr; `DELIVERED`.
-- **Public Privacy-Preserving Tracking**: Real-time telemetry and timeline visualization without exposing customer PII.
+- **Public Privacy-Preserving Tracking**: Real-time timeline visualization via `/api/tracking/{trackingNumber}` without exposing customer PII.
 - **Financial Operations & Invoicing**: Automated billing with server-side PDF invoice generation via OpenPDF, and payment audit tracking.
 - **Executive Analytics**: Recharts-powered interactive dashboards calculating fleet utilization, driver reliability scores, and operating profit margins.
-- **Production-Ready Deployment**: Containerized with Docker, Nginx reverse proxy, and automated Flyway schema migrations.
+- **Containerized Deployment**: Packaged with Docker, Nginx reverse proxy, and automated Flyway schema migrations.
 
 ---
 
@@ -29,9 +29,9 @@
 
 | Layer | Technologies |
 |---|---|
-| **Backend** | Spring Boot 3.5.7, Java 17+, Spring Data JPA, Spring Security, OpenPDF 2.0.3, Flyway 10, Hibernate |
-| **Database** | PostgreSQL 16 (Production/Dev), H2 in-memory (Integration Testing) |
-| **Frontend** | React 19.1.0, Vite 6.4.6, React Router DOM v7, Axios, Lucide React, Recharts |
+| **Backend** | Spring Boot 3.5.7, Java 17+, Spring Data JPA, Spring Security, OpenPDF 2.0.3, Flyway, Hibernate |
+| **Database** | PostgreSQL 16 (Production/Docker), H2 (Local dev & integration testing) |
+| **Frontend** | React 19.1.0, Vite 6, React Router DOM v7, Axios, Lucide React, Recharts |
 | **Testing** | JUnit 5, Mockito, Spring Boot Test, MockMvc, Node.js Native Test Runner |
 | **DevOps** | Docker, Docker Compose, Nginx, Alpine Linux |
 
@@ -39,29 +39,32 @@
 
 ## Quick Start (Docker Compose)
 
-The easiest way to run the entire FleetFlow stack (PostgreSQL + Spring Boot + React + Nginx):
+The easiest way to run the entire DispatchOS stack (PostgreSQL + Spring Boot + React + Nginx):
 
 ```bash
 # 1. Clone repository & navigate to root
-cd "intership project"
+git clone https://github.com/akshad-n/DispatchOS.git
+cd DispatchOS
 
 # 2. Launch all services
 docker compose up -d --build
 ```
 
 Access the applications:
-- **Frontend SPA**: [http://localhost](http://localhost) (or [http://localhost:5173](http://localhost:5173))
+- **Frontend SPA**: [http://localhost](http://localhost) (also mapped to [http://localhost:5173](http://localhost:5173))
 - **Backend REST API**: [http://localhost:8080/api](http://localhost:8080/api)
 - **API Health Check**: [http://localhost:8080/api/health](http://localhost:8080/api/health)
 
-### Default Seed Credentials
+### Default Seed Credentials (Local Demo)
 
 | Role | Email | Password |
 |---|---|---|
 | **ADMIN** | `admin@fleetflow.local` | `Admin@FleetFlow2026` |
+| **DRIVER** (2 demo drivers) | `marcus.driver@fleetflow.local`, `elena.driver@fleetflow.local` | `Password@123` |
 | **MANAGER** | *Create via Admin User Management* | User Defined |
-| **DRIVER** | *Create via Admin or Driver Registration* | User Defined |
 | **CUSTOMER** | *Register on Landing Page* | User Defined |
+
+> **Before deploying publicly:** Override `POSTGRES_PASSWORD`, `JWT_SECRET`, and `SEED_ADMIN_PASSWORD`, set `SEED_ADMIN_ENABLED=false` (to skip demo seeding) and `JWT_COOKIE_SECURE=true` behind HTTPS, and restrict/harden ownership checks on invoice, payment, shipment, expense, and tracking endpoints.
 
 ---
 
@@ -72,6 +75,7 @@ Access the applications:
 cd backend
 ./mvnw clean spring-boot:run
 ```
+*(On Windows: `.\mvnw.cmd clean spring-boot:run`)*
 
 ### Frontend (React + Vite)
 ```bash
@@ -84,23 +88,19 @@ npm run dev
 
 ## Documentation Index
 
-Comprehensive engineering guides and academic reports are available in the [`docs/`](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs) directory:
+Engineering guides and API references in [`docs/`](docs/):
 
-1. [Architecture Overview](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/ARCHITECTURE.md)
-2. [Database ERD & Schema](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/DATABASE_ERD.md)
-3. [REST API Documentation](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/API_DOCUMENTATION.md)
-4. [Installation & Setup Guide](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/INSTALLATION_GUIDE.md)
-5. [Environment Configuration Guide](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/ENVIRONMENT_SETUP.md)
-6. [Postman Collection](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/FleetFlow_API_Postman_Collection.json)
-7. [Testing Instructions & Verification](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/TESTING_INSTRUCTIONS.md)
-8. [Comprehensive User Manual](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/USER_MANUAL.md)
-9. [FleetFlow Internship Report Ready-for-Overleaf Package (ZIP)](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/FleetFlow_Internship_Report_Overleaf.zip)
-10. [FleetFlow LaTeX Internship Report Source](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/internship_report/FleetFlow_Internship_Report.tex)
-11. [Original Internship Report Archive (ZIP)](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/Internship_Report_Updated%20(2).zip)
-12. [FullStack Java Syllabus (PDF)](file:///c:/Users/USER/OneDrive/Desktop/intership%20project/docs/FULLSTACK_JAVA_Syllabus.pdf)
+1. [Architecture Overview](docs/ARCHITECTURE.md)
+2. [Database ERD & Schema](docs/DATABASE_ERD.md)
+3. [REST API Documentation](docs/API_DOCUMENTATION.md)
+4. [Installation & Setup Guide](docs/INSTALLATION_GUIDE.md)
+5. [Environment Configuration Guide](docs/ENVIRONMENT_SETUP.md)
+6. [Postman Collection](docs/FleetFlow_API_Postman_Collection.json)
+7. [Testing Instructions & Verification](docs/TESTING_INSTRUCTIONS.md)
+8. [Comprehensive User Manual](docs/USER_MANUAL.md)
 
 ---
 
 ## License
 
-FleetFlow is released under the **MIT License**.
+DispatchOS is released under the **MIT License**.
