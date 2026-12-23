@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# Build artifacts & dependencies
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Local H2 database files
+data/
+backend/data/
+*.mv.db
+*.lock.db
+*.trace.db
+
+# Personal & large academic/report artifacts
+docs/internship_report/
+docs/*.zip
+docs/*.pptx
+docs/FULLSTACK_JAVA_Syllabus.pdf

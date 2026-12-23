@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ff-navy-950: #071426;
+  --ff-navy-900: #0b1f3a;
+  --ff-navy-800: #132f56;
+  --ff-blue-700: #1d4ed8;
+  --ff-blue-600: #2563eb;
+  --ff-blue-500: #3b82f6;
+  --ff-blue-50: #eff6ff;
+  --ff-slate-900: #0f172a;
+  --ff-slate-700: #334155;
+  --ff-slate-500: #64748b;
+  --ff-slate-200: #e2e8f0;
+  --ff-slate-100: #f1f5f9;
+  --ff-slate-50: #f8fafc;
+  --ff-white: #ffffff;
+  --ff-success-bg: #ecfdf5;
+  --ff-success-text: #065f46;
+  --ff-success-border: #a7f3d0;
+  --ff-warn-bg: #fffbeb;
+  --ff-warn-text: #92400e;
+  --ff-warn-border: #fde68a;
+  --ff-error-bg: #fef2f2;
+  --ff-error-text: #991b1b;
+  --ff-error-border: #fecaca;
+  --ff-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ff-shadow-md: 0 10px 25px -5px rgba(11, 31, 58, 0.08), 0 4px 10px -4px rgba(11, 31, 58, 0.04);
+  --ff-radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ff-slate-50);
+  color: var(--ff-slate-900);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}

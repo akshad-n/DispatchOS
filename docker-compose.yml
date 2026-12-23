@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fleetflow-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fleetflow_db}
+      POSTGRES_USER: ${POSTGRES_USER:-fleetflow_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-FleetFlowSecurePassword2026}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fleetflow_admin} -d ${POSTGRES_DB:-fleetflow_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - fleetflow-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: fleetflow-backend
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-fleetflow_db}
+      DB_USERNAME: ${POSTGRES_USER:-fleetflow_admin}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-FleetFlowSecurePassword2026}
+      SERVER_PORT: 8080
+      JWT_SECRET: ${JWT_SECRET:-404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost,http://localhost:80,http://localhost:5173,http://127.0.0.1}
+      SEED_ADMIN_ENABLED: "true"
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@fleetflow.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-Admin@FleetFlow2026}
+    ports:
+      - "8080:8080"
+    networks:
+      - fleetflow-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: fleetflow-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+      - "5173:80"
+    networks:
+      - fleetflow-network
+
+volumes:
+  postgres_data:
+    name: fleetflow_postgres_data
+
+networks:
+  fleetflow-network:
+    name: fleetflow-network
+    driver: bridge
